@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Omolabake ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #ffffff, #ffe6f0);
+  overflow-x: hidden;
+  text-align: center;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.title {
+  font-size: 3rem;
+  color: #d63384;
+  animation: fadeInDown 1.5s ease;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 20px;
+  height: 400px;
+  object-fit: cover;
+}
+
+.caption {
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 15px;
+  transition: 0.3s;
+}
+
+.next-btn { background: #ff66a3; color: white; }
+.prev-btn { background: #ffcce6; }
+.yes-btn { background: #ff4d94; color: white; font-size: 1.2rem; }
+.no-btn { background: #eee; position: absolute; }
+
+.floating-heart {
+  position: fixed;
+  bottom: 0;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="memorySection">
+  <h1 class="title">Omolabake ✨ My Amoria ✨</h1>
+
+  <div class="card">
+    <img id="memoryImage" src="memory1.jpg" alt="memory">
+    <div class="caption" id="memoryCaption">The Day I Realized You Were Special ❤️</div>
+  </div>
+
+  <div>
+    <button class="prev-btn" onclick="prevMemory()">Previous</button>
+    <button class="next-btn" onclick="nextMemory()">Next ❤️</button>
+  </div>
+</div>
+
+<div class="container hidden" id="proposalSection">
+  <h2 class="title">Will You Be My Valentine? 💍❤️</h2>
+  <p>For 1 and a half years, you have been my peace, my happiness, and my biggest blessing. I don’t just want memories with you… I want forever with you.</p>
+  <div style="position:relative; height:120px;">
+    <button class="yes-btn" onclick="sayYes()">Yes ❤️</button>
+    <button class="no-btn" id="noBtn">No 😏</button>
+  </div>
+</div>
+
+<div class="container hidden" id="successSection">
+  <h1 class="title">I Love You Forever, Omolabake ❤️</h1>
+  <p>Thank you for choosing me. My Amoria forever. 💍✨</p>
+</div>
+
+<script>
+const memories = [
+  { img: "memory1.jpg", text: "The Day I Realized You Were Special ❤️" },
+  { img: "memory2.jpg", text: "Laughing With You, My Amoria 😊" },
+  { img: "memory3.jpg", text: "1 And A Half Years Of Loving You 💕" }
+];
+
+let current = 0;
+
+function updateMemory() {
+  document.getElementById("memoryImage").src = memories[current].img;
+  document.getElementById("memoryCaption").innerText = memories[current].text;
+}
+
+function nextMemory() {
+  if (current < memories.length - 1) {
+    current++;
+    updateMemory();
+  } else {
+    document.getElementById("memorySection").classList.add("hidden");
+    document.getElementById("proposalSection").classList.remove("hidden");
+  }
+}
+
+function prevMemory() {
+  if (current > 0) {
+    current--;
+    updateMemory();
+  }
+}
+
+function sayYes() {
+  confetti({ particleCount: 200, spread: 120 });
+  setTimeout(() => {
+    document.getElementById("proposalSection").classList.add("hidden");
+    document.getElementById("successSection").classList.remove("hidden");
+  }, 1500);
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 300 + "px";
+  noBtn.style.top = Math.random() * 60 + "px";
+});
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "floating-heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}, 500);
+</script>
+
+</body>
+</html>
